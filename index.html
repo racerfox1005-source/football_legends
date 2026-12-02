@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apoya Football Legends</title>
+<meta name="description" content="Apoya el desarrollo de Football Legends, un juego de fútbol 2D pixel art.">
+<link rel="icon" href="img/logo.png">
+<style>
+  :root{--fondo:#14182e;--panel:#1f2a52;--oro:#ffd23f;--texto:#f4f4f4;--suave:#b8bcc8;--verde:#3fa535}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--fondo);color:var(--texto);font-family:system-ui,Segoe UI,Roboto,sans-serif;line-height:1.5}
+  main{max-width:520px;margin:0 auto;padding:28px 16px 48px}
+  header{display:flex;align-items:center;gap:14px;margin-bottom:6px}
+  header img{width:64px;height:64px;image-rendering:pixelated;border-radius:12px}
+  h1{font-size:1.5rem;margin:0;color:var(--oro)}
+  p.sub{margin:6px 0 20px;color:var(--suave)}
+  .pestanas{display:flex;gap:8px;margin-bottom:14px}
+  .pestanas button{flex:1;padding:12px;border:2px solid var(--oro);background:transparent;color:var(--texto);font-weight:700;border-radius:10px;cursor:pointer;font-size:1rem}
+  .pestanas button[aria-selected="true"]{background:var(--oro);color:#14182e}
+  .tarjeta{background:var(--panel);border-radius:14px;padding:18px;text-align:center}
+  .tarjeta h2{margin:0 0 4px;font-size:1.15rem}
+  .tarjeta p{margin:4px 0 12px;color:var(--suave);font-size:.92rem}
+  .qr{background:#fff;border-radius:12px;padding:8px;display:inline-block}
+  .qr img{display:block;width:min(100%,320px);height:auto}
+  a.boton,button.boton{display:block;width:100%;text-align:center;margin-top:12px;padding:13px;border-radius:10px;border:0;background:var(--verde);color:#fff;text-decoration:none;font-weight:700;font-size:1rem;cursor:pointer}
+  a.boton.sec,button.boton.sec{background:transparent;border:2px solid var(--oro);color:var(--oro)}
+  .gracias{margin-top:18px;color:var(--suave);font-size:.9rem;text-align:center}
+  .descarga{margin-top:22px;text-align:center}
+  .descarga a{color:var(--oro);font-weight:700}
+  [hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <img src="img/logo.png" alt="Logo de Football Legends">
+    <div>
+      <h1>Apoya Football Legends</h1>
+    </div>
+  </header>
+  <p class="sub">Gracias por jugar. Si quieres colaborar con una pequeña ayuda, elige tu método. Si no, ¡no pasa nada!</p>
+
+  <div class="pestanas" role="tablist">
+    <button id="t-ve" role="tab" aria-selected="true">Venezuela</button>
+    <button id="t-ot" role="tab" aria-selected="false">Otro país</button>
+  </div>
+
+  <section id="p-ve" class="tarjeta">
+    <h2>Pago Móvil</h2>
+    <p>Escanea este código QR con la app de tu banco.</p>
+    <div class="qr"><img src="img/pago_movil_qr.jpg" alt="Código QR de Pago Móvil"></div>
+    <a class="boton sec" href="img/pago_movil_qr.jpg" download="pago_movil_football_legends.jpg">Descargar el QR (para escanearlo desde la galería)</a>
+  </section>
+
+  <section id="p-ot" class="tarjeta" hidden>
+    <h2>PayPal</h2>
+    <p>Escanea el QR o pulsa el botón.</p>
+    <div class="qr"><img src="img/paypal_qr.png" alt="Código QR de PayPal"></div>
+    <a class="boton" href="https://www.paypal.com/paypalme/RacerFoxDonacion" target="_blank" rel="noopener">Donar con PayPal</a>
+    <button class="boton sec" id="copiar">Copiar enlace</button>
+  </section>
+
+  <p class="gracias">Cada apoyo me anima a seguir con este proyecto &lt;3</p>
+
+  <p class="descarga" id="descarga" hidden>Descarga el juego: <a id="enlace-descarga" target="_blank" rel="noopener">aquí</a></p>
+</main>
+
+<script>
+  // ============ EDITA SOLO ESTO ============
+  const DESCARGA_URL = "";   // pon aquí el enlace de descarga del juego (vacío = se oculta)
+  const PAYPAL_URL = "https://www.paypal.com/paypalme/RacerFoxDonacion";
+  // =========================================
+
+  const $ = id => document.getElementById(id);
+  function mostrar(ve){
+    $('p-ve').hidden = !ve; $('p-ot').hidden = ve;
+    $('t-ve').setAttribute('aria-selected', ve); $('t-ot').setAttribute('aria-selected', !ve);
+  }
+  $('t-ve').onclick = () => mostrar(true);
+  $('t-ot').onclick = () => mostrar(false);
+  // Elige la pestaña según la zona horaria: si no es Venezuela, muestra PayPal
+  try { if (Intl.DateTimeFormat().resolvedOptions().timeZone !== 'America/Caracas') mostrar(false); } catch(e){}
+
+  $('copiar').onclick = async () => {
+    const b = $('copiar');
+    try { await navigator.clipboard.writeText(PAYPAL_URL); b.textContent = '¡Enlace copiado!'; }
+    catch(e){ b.textContent = PAYPAL_URL; }
+    setTimeout(() => b.textContent = 'Copiar enlace', 2000);
+  };
+  if (DESCARGA_URL){ $('enlace-descarga').href = DESCARGA_URL; $('descarga').hidden = false; }
+</script>
+</body>
+</html>
